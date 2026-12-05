@@ -1,10 +1,10 @@
 class Solution {
 public:
     string decryptMessage(string s) {
-        auto shift = [&](char c, int x) -> char {
-            c = c - 'a' - x;
-            c = (c % 26 + 26) % 26;
-            return char(c + 'a');
+        auto shift = [&](char c, long long x) -> char {
+            long long val = c - 'a' - x;
+            val = (val % 26 + 26) % 26;
+            return char(val + 'a');
         };
         auto isAlpha = [&](char c) -> char { return c >= 'a' and c <= 'z'; };
         auto isNum = [&](char c) -> char { return c >= '0' and c <= '9'; };
@@ -15,14 +15,14 @@ public:
                 cur += s[i];
             } else if(s[i] == '#'){
                 ++i; // skip #
-                int num = 0;
+                long long num = 0;
                 while(i < n and isNum(s[i])) {
                     num  = num * 10 + (s[i] - '0');
                     ++i;
                 }
                 --i;
                 for(auto c: cur) {
-                    res += shift(c, num % 26);
+                    res += shift(c, num);
                 }
                 cur = "";
             } else if(s[i] == ' ') {
